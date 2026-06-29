@@ -1,0 +1,161 @@
+# IT212_SS11_HW01
+
+## Bài 1: Phân Tích & Lựa Chọn Phương Án Tạo Mã Nguồn
+
+### Đáp án lựa chọn
+
+* Em lựa chọn **Phương án B** là phương án tối ưu nhất.
+* Lý do là vì phương án B có prompt rõ ràng, đầy đủ ngữ cảnh, vai trò, nhiệm vụ, ràng buộc kỹ thuật và định dạng đầu ra.
+* Prompt này giúp AI sinh mã nguồn Java đúng trọng tâm, hạn chế lan man và giảm rủi ro tạo ra nội dung không phù hợp với yêu cầu của dự án.
+
+---
+
+## 1. Phân tích lý do chọn phương án B theo 5 thành phần của Prompt
+
+### 1.1. Vai trò
+
+* Phương án B bắt đầu bằng yêu cầu: **“Đóng vai Senior Java Developer.”**
+* Đây là một vai trò cụ thể, giúp AI hiểu rằng câu trả lời cần được viết theo góc nhìn của một lập trình viên Java có kinh nghiệm.
+* Khi có vai trò rõ ràng, AI có xu hướng:
+
+  * Viết code chuyên nghiệp hơn.
+  * Tuân thủ quy chuẩn lập trình tốt hơn.
+  * Xử lý các trường hợp lỗi đầy đủ hơn.
+  * Tránh viết code quá đơn giản hoặc thiếu an toàn.
+
+---
+
+### 1.2. Nhiệm vụ
+
+* Prompt nêu rõ nhiệm vụ: **“Viết class PaymentValidator kiểm tra tính hợp lệ của thẻ tín dụng.”**
+* Nhiệm vụ này bám sát yêu cầu nghiệp vụ của đề bài.
+* AI hiểu rõ cần tạo một class Java tên là `PaymentValidator`, không phải viết một hệ thống thanh toán hoàn chỉnh.
+* Việc xác định nhiệm vụ cụ thể giúp AI tập trung vào phần kiểm tra số thẻ bằng thuật toán Luhn.
+
+---
+
+### 1.3. Ngữ cảnh
+
+* Phương án B cung cấp ngữ cảnh: **“Hệ thống E-commerce, cần validate trước khi gửi API thanh toán.”**
+* Ngữ cảnh này rất quan trọng vì nó cho AI biết class `PaymentValidator` được dùng trong môi trường thương mại điện tử.
+* Class này chỉ có nhiệm vụ kiểm tra tính hợp lệ của số thẻ trước khi gửi sang API thanh toán.
+* Nhờ có ngữ cảnh, AI sẽ không tự ý mở rộng sang các phần không cần thiết như lưu thông tin thẻ, kết nối database hoặc xử lý giao dịch thanh toán.
+
+---
+
+### 1.4. Ràng buộc
+
+* Phương án B đưa ra các ràng buộc kỹ thuật rõ ràng:
+
+  * Sử dụng **Java 17**.
+  * Triển khai **thuật toán Luhn**.
+  * Ném ra ngoại lệ **IllegalArgumentException** nếu thẻ rỗng hoặc chứa chữ cái.
+* Những ràng buộc này giúp AI sinh code đúng chuẩn dự án.
+* Việc quy định cách xử lý dữ liệu không hợp lệ giúp chương trình an toàn và dễ kiểm soát hơn.
+* Đây là điểm mạnh lớn của phương án B so với phương án A và C.
+
+---
+
+### 1.5. Định dạng đầu ra
+
+* Prompt yêu cầu: **“Chỉ trả về mã nguồn Java trong một code block, không giải thích.”**
+* Điều này giúp kết quả đầu ra đúng nhu cầu sử dụng.
+* AI sẽ không sinh thêm phần giải thích dài dòng, hướng dẫn không cần thiết hoặc nội dung ngoài phạm vi.
+* Định dạng rõ ràng giúp lập trình viên dễ dàng copy mã nguồn vào dự án.
+
+---
+
+## 2. Kết luận về phương án B
+
+* Phương án B là lựa chọn tốt nhất vì đáp ứng đầy đủ 5 thành phần của một prompt hiệu quả:
+
+  * **Vai trò:** Senior Java Developer.
+  * **Nhiệm vụ:** Viết class `PaymentValidator`.
+  * **Ngữ cảnh:** Hệ thống E-commerce, validate trước khi gửi API thanh toán.
+  * **Ràng buộc:** Java 17, thuật toán Luhn, xử lý ngoại lệ.
+  * **Định dạng đầu ra:** Chỉ trả về mã nguồn Java trong code block.
+* Nhờ cấu trúc rõ ràng này, AI có khả năng sinh mã nguồn chính xác, đúng phạm vi và phù hợp với tiêu chuẩn của dự án TechShop.
+
+---
+
+## 3. Phân tích phương án A bị loại
+
+### Prompt A
+
+* “Viết cho tôi một class Java tên là PaymentValidator để kiểm tra số thẻ tín dụng bằng thuật toán Luhn. Code ngắn gọn thôi nhé.”
+
+### Lỗ hổng của phương án A
+
+* Phương án A có nêu được tên class và thuật toán cần sử dụng, nhưng prompt còn quá ngắn và thiếu nhiều thông tin quan trọng.
+* Prompt không xác định vai trò của AI.
+* Prompt không nêu rõ bối cảnh nghiệp vụ của hệ thống.
+* Prompt không quy định phiên bản Java cần sử dụng.
+* Prompt không yêu cầu cách xử lý dữ liệu đầu vào không hợp lệ.
+* Prompt không quy định định dạng đầu ra.
+* Câu **“Code ngắn gọn thôi nhé”** có thể khiến AI ưu tiên viết code ngắn thay vì viết code đầy đủ, rõ ràng và an toàn.
+
+### Rủi ro hallucination hoặc sai lệch
+
+* AI có thể tự suy diễn cách xử lý dữ liệu rỗng hoặc dữ liệu chứa chữ cái.
+* AI có thể không ném ra `IllegalArgumentException` như yêu cầu của chuẩn dự án.
+* AI có thể chỉ viết một method đơn giản thay vì một class hoàn chỉnh.
+* AI có thể bỏ qua các trường hợp đặc biệt như chuỗi rỗng, khoảng trắng hoặc ký tự không hợp lệ.
+* AI có thể trả lời kèm giải thích dài dòng vì prompt không yêu cầu định dạng đầu ra cụ thể.
+
+### Kết luận về phương án A
+
+* Phương án A có thể tạo ra code cơ bản, nhưng chưa đủ chặt chẽ.
+* Prompt này thiếu nhiều ràng buộc cần thiết để đảm bảo AI sinh mã nguồn đúng chuẩn dự án.
+* Vì vậy, phương án A không phải lựa chọn tối ưu.
+
+---
+
+## 4. Phân tích phương án C bị loại
+
+### Prompt C
+
+* “Tôi cần một đoạn code kiểm tra thẻ tín dụng. Hãy viết bằng Java và sinh thêm cả database SQL để lưu thông tin thẻ. Nhớ hướng dẫn tôi cách cài đặt database và kết nối JDBC luôn nhé.”
+
+### Lỗ hổng của phương án C
+
+* Phương án C bị lệch khỏi phạm vi chính của đề bài.
+* Đề bài chỉ yêu cầu viết class `PaymentValidator` để kiểm tra số thẻ tín dụng bằng thuật toán Luhn.
+* Tuy nhiên, phương án C lại yêu cầu thêm nhiều nội dung không cần thiết:
+
+  * Sinh database SQL.
+  * Lưu thông tin thẻ.
+  * Hướng dẫn cài đặt database.
+  * Hướng dẫn kết nối JDBC.
+* Những yêu cầu này không phục vụ trực tiếp cho mục tiêu validate số thẻ trước khi gửi API thanh toán.
+
+### Rủi ro hallucination hoặc sai lệch
+
+* AI có thể tạo ra cấu trúc database không được yêu cầu.
+* AI có thể sinh thêm code JDBC, file cấu hình hoặc hướng dẫn cài đặt ngoài phạm vi bài toán.
+* AI có thể tập trung vào phần database thay vì thuật toán Luhn.
+* AI có thể đưa ra các giả định sai về loại database, tên bảng, cột dữ liệu hoặc cách kết nối.
+* Việc yêu cầu lưu thông tin thẻ tín dụng có thể tạo ra rủi ro bảo mật nếu không có tiêu chuẩn bảo mật rõ ràng.
+* Kết quả trả về có thể rất dài, lan man và không phù hợp với yêu cầu nộp bài.
+
+### Kết luận về phương án C
+
+* Phương án C là phương án kém phù hợp nhất.
+* Prompt này mở rộng yêu cầu quá mức và làm sai lệch ngữ cảnh ban đầu.
+* Thay vì tập trung vào việc sinh class `PaymentValidator`, AI có thể sinh ra nhiều thành phần không cần thiết.
+* Vì vậy, phương án C không nên được lựa chọn.
+
+---
+
+## 5. Kết luận chung
+
+* Trong ba phương án, **phương án B là phương án tối ưu nhất**.
+* Phương án B có cấu trúc prompt đầy đủ và rõ ràng theo 5 thành phần:
+
+  * Vai trò.
+  * Nhiệm vụ.
+  * Ngữ cảnh.
+  * Ràng buộc.
+  * Định dạng đầu ra.
+* Phương án A còn thiếu nhiều thông tin quan trọng, dễ khiến AI sinh code chưa đầy đủ.
+* Phương án C bị lệch phạm vi, yêu cầu thêm database và JDBC không cần thiết, đồng thời có rủi ro về bảo mật.
+* Vì vậy, để yêu cầu AI sinh mã nguồn chính xác, đúng chuẩn và phù hợp với môi trường dự án TechShop, nên sử dụng **phương án B**.
